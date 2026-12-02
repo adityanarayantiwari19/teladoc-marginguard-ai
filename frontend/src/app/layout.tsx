@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Newsreader, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
+const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif" });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "Teladoc Health / BetterHelp — MarginGuard AI 3D Agentic Dashboard",
+  title: "Teladoc Health / BetterHelp — Behavioral Intake & Margin Routing",
   description:
-    "Closed-loop EDI 270/271 Eligibility, Provider-Capacity Routing, Behavioral CPT Audit & CAC Optimization Agentic Workflow (Synthetic Enterprise Demo).",
+    "EDI 270/271 eligibility verification, state-licensed provider routing, pre-bill CPT audit, and margin-aware CAC allocation (Synthetic Demo).",
 };
 
 export default function RootLayout({
@@ -18,8 +19,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans antialiased bg-obsidian text-slate-100 selection:bg-teal-500/30 selection:text-teal-200">
+    <html
+      lang="en"
+      className={`${inter.variable} ${jakarta.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="font-sans antialiased bg-paper text-ink selection:bg-pine/15 selection:text-pine">
         {children}
       </body>
     </html>

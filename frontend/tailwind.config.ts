@@ -9,14 +9,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: "#050814",
-        panel: "rgba(13, 20, 40, 0.72)",
-        tealBrand: "#14B8A6",
-        cobaltBrand: "#3B82F6",
+        paper: "#F6F5F1",
+        ink: "#14181F",
+        mutedInk: "#5C6370",
+        hairline: "#E3E0D8",
+        pine: "#0F5C54",
+        terracotta: "#B84A27",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-space)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        display: ["var(--font-jakarta)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
       },
     },

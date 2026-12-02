@@ -3,51 +3,54 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #050814;
-  color: #f8fafc;
+  background-color: #f6f5f1;
+  color: #14181f;
 }
 
 body {
-  background-color: #050814;
+  background-color: #f6f5f1;
+  color: #14181f;
   overflow-x: hidden;
 }
 
-/* Custom glassmorphism & 3D perspective depth utilities */
-.glass-panel {
-  background: rgba(11, 18, 36, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+/* Tactile studio surface — clean border, subtle warm paper elevation */
+.studio-card {
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e2dfd7;
+  box-shadow: 0 1px 2px rgba(20, 24, 31, 0.04), 0 12px 32px -12px rgba(20, 24, 31, 0.07);
 }
 
-.glass-card-3d {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
-  transform-style: preserve-3d;
+.studio-subcard {
+  background-color: #faf9f6;
+  border: 1px solid #e7e4dc;
 }
 
-.glass-card-3d:hover {
-  transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-4px);
-  border-color: rgba(45, 212, 191, 0.4);
-  box-shadow: 0 28px 70px -15px rgba(20, 184, 166, 0.18);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle scrollbars */
+/* Subtle architectural grid background */
+.paper-grid {
+  background-image: linear-gradient(to right, rgba(20, 24, 31, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 24, 31, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #050814;
+  background: #f6f5f1;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: #d0ccc2;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(45, 212, 191, 0.55);
+  background: #a8a295;
 }

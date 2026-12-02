@@ -2,17 +2,13 @@
 
 import { useState } from "react";
 import {
-  Activity,
-  AlertTriangle,
-  CalendarCheck,
-  CheckCircle2,
-  CreditCard,
-  Database,
-  FileCode2,
+  AlertCircle,
+  Calendar,
+  Check,
+  ChevronDown,
+  ChevronRight,
   Loader2,
   Play,
-  ShieldAlert,
-  Sparkles,
   Upload,
 } from "lucide-react";
 import type { CardExtractionInput, CardPreset, WorkflowRunResponse } from "@/types/workflow";
@@ -80,8 +76,7 @@ export default function SplitScreenSimulator({
     reader.onload = () => {
       const dataUrl = reader.result as string;
       setUploadedPreview(dataUrl);
-      const base64 = dataUrl.split(",")[1] || "";
-      setUploadedBase64(base64);
+      setUploadedBase64(dataUrl.split(",")[1] || "");
       setUploadedMime(file.type || "image/png");
     };
     reader.readAsDataURL(file);
@@ -116,42 +111,42 @@ export default function SplitScreenSimulator({
   const a2 = result?.agent_2_routing;
 
   return (
-    <section id="simulator" className="relative z-10 py-20 px-4 sm:px-6 max-w-7xl mx-auto">
-      <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <section id="simulator" className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto border-t border-hairline">
+      <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-teal-500/10 text-teal-300 border border-teal-500/25 mb-3">
-            <Sparkles className="w-3.5 h-3.5" /> CHAPTER 02 · LIVE SPLIT-SCREEN ORCHESTRATOR
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Patient Onboarding <span className="text-teal-400">vs.</span> Executive Agent Trace
+          <p className="text-xs font-mono uppercase tracking-wider text-pine mb-2">
+            01 · Live Intake & Routing Workbench
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
+            Patient coverage check &amp; executive execution trace
           </h2>
-          <p className="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
-            Pick a synthetic insurance card (In-Network, High-Deductible, or Out-of-Network) or upload a sample card image. Watch all 4 agents execute in under 5 seconds with deterministic SQL & X12 271 guardrails.
+          <p className="text-mutedInk mt-1.5 max-w-2xl text-sm">
+            Test in-network, high-deductible, and out-of-network cards on the left. Inspect the deterministic EDI 271 response, SQL licensure query, CPT audit, and ad-bid shift on the right.
           </p>
         </div>
         {result && (
-          <div className="px-4 py-2 rounded-xl glass-panel border-teal-500/30 text-xs font-mono text-teal-300">
-            RUN {result.run_id} · {result.total_latency_ms}ms END-TO-END
+          <div className="text-xs font-mono text-mutedInk bg-white px-3 py-1.5 rounded-md border border-hairline tabular-nums">
+            {result.run_id} · {result.total_latency_ms} ms
           </div>
         )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* LEFT SPLIT: PATIENT EXPERIENCE */}
-        <div className="lg:col-span-5 glass-panel glass-card-3d rounded-2xl p-6 space-y-5">
-          <div className="flex items-center justify-between">
+        {/* LEFT: MEMBER INTAKE PORTAL */}
+        <div className="lg:col-span-5 studio-card rounded-xl p-5 sm:p-6 space-y-5">
+          <div className="flex items-center justify-between border-b border-hairline pb-3">
             <div>
-              <p className="text-xs font-mono uppercase tracking-wider text-teal-400">Left Screen · Patient UX</p>
-              <h3 className="text-lg font-display font-semibold text-white">BetterHelp Insurance Intake</h3>
+              <h3 className="text-sm font-semibold text-ink">Member Intake</h3>
+              <p className="text-xs text-mutedInk">BetterHelp / Teladoc onboarding view</p>
             </div>
-            <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
-              SYNTHETIC
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-stone-100 text-mutedInk border border-hairline">
+              Synthetic
             </span>
           </div>
 
-          {/* Preset Selector Pills */}
+          {/* Preset cards */}
           <div className="space-y-2">
-            <label className="text-xs font-medium text-slate-300">1. Select Synthetic Member Card Scenario</label>
+            <span className="block text-xs font-medium text-ink">Sample insurance card</span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {presets.map((p) => {
                 const selected = p.preset_id === selectedPresetId && !uploadedBase64;
@@ -160,61 +155,54 @@ export default function SplitScreenSimulator({
                     key={p.preset_id}
                     type="button"
                     onClick={() => handleSelectPreset(p)}
-                    className={`text-left p-2.5 rounded-xl border transition-all ${
+                    className={`text-left p-2.5 rounded-lg border transition-colors ${
                       selected
-                        ? "bg-teal-500/15 border-teal-400/60 shadow-[0_0_18px_rgba(20,184,166,0.18)]"
-                        : "bg-slate-900/60 border-slate-800 hover:border-slate-700"
+                        ? "bg-pine/[0.06] border-pine text-ink"
+                        : "bg-white border-hairline hover:border-stone-400 text-ink"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1 mb-1">
-                      <span className="text-xs font-semibold text-white truncate">{p.payer_name.split(" ")[0]} · {p.state}</span>
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950/70 text-teal-300">
-                        {p.badge}
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-xs font-semibold truncate">
+                        {p.payer_name.split(" ")[0]} ({p.state})
                       </span>
+                      <span className="text-[10px] font-mono text-mutedInk">{p.badge}</span>
                     </div>
-                    <p className="text-[11px] text-slate-400 truncate">{p.member_id}</p>
+                    <p className="text-[11px] font-mono text-mutedInk mt-0.5 truncate">{p.member_id}</p>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Interactive 3D Synthetic Insurance Card Preview */}
-          <div
-            className="relative rounded-xl p-4 border border-white/15 shadow-xl overflow-hidden transition-transform duration-300 hover:scale-[1.01]"
-            style={{
-              background: uploadedPreview
-                ? "#0b1224"
-                : `linear-gradient(135deg, ${activePreset?.card_color || "#0F766E"} 0%, #091124 85%)`,
-            }}
-          >
+          {/* Physical-style synthetic insurance card mockup */}
+          <div className="rounded-xl border border-hairline bg-white overflow-hidden shadow-sm">
             {uploadedPreview ? (
-              <img src={uploadedPreview} alt="Uploaded Synthetic Card" className="w-full h-32 object-cover rounded-lg opacity-90" />
+              <img src={uploadedPreview} alt="Uploaded Synthetic Card" className="w-full h-36 object-cover" />
             ) : (
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <CreditCard className="w-4 h-4 text-teal-200" />
-                    <span className="font-display font-semibold text-sm text-white">
-                      {activePreset?.payer_name || "Aetna PPO"}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-white">
-                    SYNTHETIC CARD
+              <div>
+                <div
+                  className="px-4 py-2.5 flex items-center justify-between text-white"
+                  style={{ backgroundColor: activePreset?.card_color || "#0F5C54" }}
+                >
+                  <span className="font-display font-semibold text-xs tracking-wide">
+                    {activePreset?.payer_name || "Aetna PPO"}
                   </span>
+                  <span className="text-[10px] font-mono uppercase opacity-85">Sample ID Card</span>
                 </div>
-                <div className="grid grid-cols-3 gap-2 text-xs font-mono">
+                <div className="p-4 grid grid-cols-3 gap-3 text-xs bg-[#FCFBF8]">
                   <div>
-                    <div className="text-[10px] text-slate-300/75">MEMBER</div>
-                    <div className="text-white truncate">{patientAlias}</div>
+                    <div className="text-[10px] font-mono uppercase text-mutedInk">Member</div>
+                    <div className="font-medium text-ink truncate mt-0.5">{patientAlias}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-300/75">MEMBER ID</div>
-                    <div className="text-white">{activePreset?.member_id}</div>
+                    <div className="text-[10px] font-mono uppercase text-mutedInk">Member ID</div>
+                    <div className="font-mono text-ink mt-0.5">{activePreset?.member_id}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-300/75">STATE / DOB</div>
-                    <div className="text-white">{stateCode} · {activePreset?.dob}</div>
+                    <div className="text-[10px] font-mono uppercase text-mutedInk">State / DOB</div>
+                    <div className="font-mono text-ink mt-0.5">
+                      {stateCode} · {activePreset?.dob}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -224,26 +212,26 @@ export default function SplitScreenSimulator({
           <form onSubmit={handleSubmit} className="space-y-3.5">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Patient State</label>
+                <label className="block text-xs font-medium text-mutedInk mb-1">State of residence</label>
                 <select
                   value={stateCode}
                   onChange={(e) => setStateCode(e.target.value)}
-                  className="w-full rounded-lg bg-slate-900/90 border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-teal-400"
+                  className="w-full rounded-md bg-white border border-hairline px-2.5 py-2 text-xs text-ink focus:outline-none focus:border-pine"
                 >
                   {states.map((st) => (
                     <option key={st} value={st}>
                       {st}
                     </option>
                   ))}
-                  <option value="WY">WY (Test Zero-Supply Guardrail)</option>
+                  <option value="WY">WY (No licensed supply)</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Clinical Specialty</label>
+                <label className="block text-xs font-medium text-mutedInk mb-1">Care focus</label>
                 <select
                   value={clinicalPref}
                   onChange={(e) => setClinicalPref(e.target.value)}
-                  className="w-full rounded-lg bg-slate-900/90 border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-teal-400"
+                  className="w-full rounded-md bg-white border border-hairline px-2.5 py-2 text-xs text-ink focus:outline-none focus:border-pine"
                 >
                   {PREFERENCES.map((pref) => (
                     <option key={pref} value={pref}>
@@ -254,24 +242,24 @@ export default function SplitScreenSimulator({
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-2.5">
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Visit Type</label>
+                <label className="block text-xs font-medium text-mutedInk mb-1">Visit type</label>
                 <select
                   value={isIntake ? "intake" : "followup"}
                   onChange={(e) => setIsIntake(e.target.value === "intake")}
-                  className="w-full rounded-lg bg-slate-900/90 border border-slate-700 px-2.5 py-2 text-xs text-white"
+                  className="w-full rounded-md bg-white border border-hairline px-2 py-2 text-xs text-ink"
                 >
                   <option value="intake">Intake (90791)</option>
-                  <option value="followup">Therapy</option>
+                  <option value="followup">Follow-up</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Duration</label>
+                <label className="block text-xs font-medium text-mutedInk mb-1">Length</label>
                 <select
                   value={durationMin}
                   onChange={(e) => setDurationMin(Number(e.target.value) as 30 | 45 | 60)}
-                  className="w-full rounded-lg bg-slate-900/90 border border-slate-700 px-2.5 py-2 text-xs text-white"
+                  className="w-full rounded-md bg-white border border-hairline px-2 py-2 text-xs text-ink"
                 >
                   <option value={30}>30 min</option>
                   <option value={45}>45 min</option>
@@ -279,37 +267,36 @@ export default function SplitScreenSimulator({
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Modality</label>
+                <label className="block text-xs font-medium text-mutedInk mb-1">Format</label>
                 <select
                   value={modality}
                   onChange={(e) => setModality(e.target.value as "video" | "audio")}
-                  className="w-full rounded-lg bg-slate-900/90 border border-slate-700 px-2.5 py-2 text-xs text-white"
+                  className="w-full rounded-md bg-white border border-hairline px-2 py-2 text-xs text-ink"
                 >
-                  <option value="video">Video (Mod 95)</option>
-                  <option value="audio">Audio (Mod 93)</option>
+                  <option value="video">Video (95)</option>
+                  <option value="audio">Audio (93)</option>
                 </select>
               </div>
             </div>
 
-            {/* Optional Card Image Upload + Doc Toggles */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <label className="inline-flex items-center gap-1.5 text-xs text-teal-300 hover:text-teal-200 cursor-pointer">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+              <label className="inline-flex items-center gap-1.5 text-pine hover:underline cursor-pointer font-medium">
                 <Upload className="w-3.5 h-3.5" />
-                <span>{uploadedBase64 ? "Card image loaded" : "Upload card image (OCR)"}</span>
+                <span>{uploadedBase64 ? "Card uploaded" : "Upload card image"}</span>
                 <input type="file" accept="image/png,image/jpeg" onChange={handleFileUpload} className="hidden" />
               </label>
 
-              <div className="flex items-center gap-3 text-[11px] text-slate-300">
+              <div className="flex items-center gap-3 text-mutedInk">
                 <label className="inline-flex items-center gap-1 cursor-pointer">
-                  <input type="checkbox" checked={hasConsent} onChange={(e) => setHasConsent(e.target.checked)} className="accent-teal-400" />
+                  <input type="checkbox" checked={hasConsent} onChange={(e) => setHasConsent(e.target.checked)} className="accent-pine" />
                   Consent
                 </label>
                 <label className="inline-flex items-center gap-1 cursor-pointer">
-                  <input type="checkbox" checked={hasRisk} onChange={(e) => setHasRisk(e.target.checked)} className="accent-teal-400" />
-                  Risk Note
+                  <input type="checkbox" checked={hasRisk} onChange={(e) => setHasRisk(e.target.checked)} className="accent-pine" />
+                  Risk note
                 </label>
                 <label className="inline-flex items-center gap-1 cursor-pointer">
-                  <input type="checkbox" checked={hasDx} onChange={(e) => setHasDx(e.target.checked)} className="accent-teal-400" />
+                  <input type="checkbox" checked={hasDx} onChange={(e) => setHasDx(e.target.checked)} className="accent-pine" />
                   ICD-10
                 </label>
               </div>
@@ -318,108 +305,103 @@ export default function SplitScreenSimulator({
             <button
               type="submit"
               disabled={running}
-              className="w-full py-3 px-4 rounded-xl font-display font-semibold text-sm bg-gradient-to-r from-teal-500 to-sky-500 hover:from-teal-400 hover:to-sky-400 text-slate-950 shadow-[0_0_25px_rgba(20,184,166,0.35)] transition flex items-center justify-center gap-2 disabled:opacity-60"
+              className="w-full py-2.5 px-4 rounded-lg font-medium text-sm bg-pine hover:bg-[#0B4942] text-white transition flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {running ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" /> Running 4-Agent Pipeline...
+                  <Loader2 className="w-4 h-4 animate-spin" /> Running verification...
                 </>
               ) : (
                 <>
-                  <Play className="w-4 h-4 fill-current" /> Verify Coverage & Match Therapist
+                  <Play className="w-3.5 h-3.5 fill-current" /> Verify coverage &amp; match clinician
                 </>
               )}
             </button>
           </form>
 
-          {/* Instant Patient Result Card */}
+          {/* Patient outcome */}
           {result && a1 && a2 && (
             <div
-              className={`rounded-xl p-4 border ${
+              className={`rounded-lg p-4 border ${
                 a1.fallback_recommended
-                  ? "bg-rose-500/10 border-rose-400/35"
+                  ? "bg-rose-50/80 border-rose-200"
                   : a1.coverage_status === "HIGH_DEDUCTIBLE_ACTIVE"
-                  ? "bg-amber-500/10 border-amber-400/35"
-                  : "bg-emerald-500/10 border-emerald-400/35"
+                  ? "bg-amber-50/80 border-amber-200"
+                  : "bg-emerald-50/70 border-emerald-200"
               }`}
             >
-              <div className="flex items-start justify-between gap-2 mb-2">
-                <div className="flex items-center gap-2">
+              <div className="flex items-start justify-between gap-2 mb-1.5">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-ink">
                   {a1.fallback_recommended ? (
-                    <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+                    <AlertCircle className="w-4 h-4 text-rose-700 shrink-0" />
                   ) : (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <Check className="w-4 h-4 text-emerald-700 shrink-0" />
                   )}
-                  <span className="text-xs font-mono font-semibold text-white">
+                  <span>
                     {a1.fallback_recommended
-                      ? "OUT-OF-NETWORK · INSTANT CASH-PAY OFFER"
+                      ? "Out-of-network · Cash-pay offer"
                       : a1.coverage_status === "HIGH_DEDUCTIBLE_ACTIVE"
-                      ? "IN-NETWORK HDHP · DEDUCTIBLE TRANSPARENCY"
-                      : "IN-NETWORK VERIFIED · AUTO-BOOKED"}
+                      ? "In-network · High-deductible plan"
+                      : "In-network verified · Booked"}
                   </span>
                 </div>
-                <span className="text-sm font-mono font-bold text-white">
+                <span className="text-sm font-mono font-semibold text-ink tabular-nums">
                   ${a1.patient_estimated_responsibility_usd.toFixed(2)}
                 </span>
               </div>
 
               {a2.booked_therapist ? (
-                <div className="text-xs text-slate-200 space-y-1">
-                  <div className="flex items-center gap-1.5 font-medium text-teal-300">
-                    <CalendarCheck className="w-3.5 h-3.5" />
+                <div className="text-xs text-mutedInk space-y-1">
+                  <div className="flex items-center gap-1.5 font-medium text-ink">
+                    <Calendar className="w-3.5 h-3.5 text-pine" />
                     {a2.booked_therapist.full_name} · {a2.booked_slot}
                   </div>
-                  <p className="text-slate-400">{a2.booked_therapist.match_reason}</p>
+                  <p>{a2.booked_therapist.match_reason}</p>
                 </div>
               ) : (
-                <p className="text-xs text-rose-300">
-                  No clinician passed hard SQL licensure + 72h slot constraint in {a1.state}. Patient placed in priority supply alert (no unlicensed match permitted).
+                <p className="text-xs text-rose-800">
+                  No clinician passed state licensure and 72-hour slot checks in {a1.state}. Member routed to supply waitlist.
                 </p>
               )}
             </div>
           )}
         </div>
 
-        {/* RIGHT SPLIT: LIVE EXECUTIVE TRACE */}
-        <div className="lg:col-span-7 glass-panel rounded-2xl p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+        {/* RIGHT: EXECUTIVE TRACE INSPECTOR */}
+        <div className="lg:col-span-7 studio-card rounded-xl p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
             <div>
-              <p className="text-xs font-mono uppercase tracking-wider text-sky-400">
-                Right Screen · Executive Telemetry
-              </p>
-              <h3 className="text-lg font-display font-semibold text-white">
-                Closed-Loop 4-Agent Execution Trace
-              </h3>
+              <h3 className="text-sm font-semibold text-ink">Agent Execution Trace</h3>
+              <p className="text-xs text-mutedInk">Deterministic guardrails + LLM ranking payloads</p>
             </div>
             {result && (
-              <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                Net Visit Margin: ${result.agent_3_cpt_audit.net_expected_margin_usd.toFixed(2)}
+              <span className="text-xs font-mono px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 tabular-nums">
+                Net margin: ${result.agent_3_cpt_audit.net_expected_margin_usd.toFixed(2)}
               </span>
             )}
           </div>
 
           {!result ? (
-            <div className="py-16 text-center text-slate-400 text-sm">
-              Select a synthetic insurance card on the left and click{" "}
-              <span className="text-teal-300 font-medium">Verify Coverage & Match Therapist</span> to inspect the live EDI 271 JSON, SQL filter, CPT 90791 audit, and CAC reallocation trace.
+            <div className="py-16 text-center text-mutedInk text-sm">
+              Run a member card check on the left to inspect each agent&apos;s output, latency, and SQL/X12 guardrails.
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {result.trace_steps.map((step, idx) => {
                 const isOpen = expandedAgent === step.agent_id;
-                const badgeColor =
+                const statusClass =
                   step.status === "completed"
-                    ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+                    ? "bg-emerald-50 text-emerald-800 border-emerald-200"
                     : step.status === "fallback"
-                    ? "bg-rose-500/15 text-rose-300 border-rose-500/30"
+                    ? "bg-rose-50 text-rose-800 border-rose-200"
                     : step.status === "warning"
-                    ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
-                    : "bg-red-500/20 text-red-300 border-red-500/40";
+                    ? "bg-amber-50 text-amber-800 border-amber-200"
+                    : "bg-red-50 text-red-800 border-red-200";
 
                 return (
                   <div
                     key={step.agent_id}
-                    className="rounded-xl border border-slate-800/90 bg-slate-950/60 overflow-hidden transition-colors hover:border-slate-700"
+                    className="rounded-lg border border-hairline bg-[#FAF9F6] overflow-hidden"
                   >
                     <button
                       type="button"
@@ -427,39 +409,37 @@ export default function SplitScreenSimulator({
                         setExpandedAgent(isOpen ? "" : step.agent_id);
                         onFocusAgent(idx + 1);
                       }}
-                      className="w-full px-4 py-3 flex items-center justify-between gap-3 text-left"
+                      className="w-full px-3.5 py-3 flex items-center justify-between gap-3 text-left hover:bg-stone-100/70 transition-colors"
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="w-6 h-6 rounded-lg bg-slate-800 text-teal-300 font-mono text-xs flex items-center justify-center shrink-0">
-                          {idx + 1}
-                        </span>
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        {isOpen ? (
+                          <ChevronDown className="w-4 h-4 text-mutedInk shrink-0" />
+                        ) : (
+                          <ChevronRight className="w-4 h-4 text-mutedInk shrink-0" />
+                        )}
                         <div className="min-w-0">
-                          <div className="text-sm font-semibold text-white truncate">{step.agent_name}</div>
-                          <div className="text-[11px] font-mono text-slate-400 truncate">
-                            Guardrail: {step.deterministic_guardrail}
+                          <div className="text-xs sm:text-sm font-medium text-ink truncate">
+                            {idx + 1}. {step.agent_name}
+                          </div>
+                          <div className="text-[11px] font-mono text-mutedInk truncate">
+                            {step.deterministic_guardrail}
                           </div>
                         </div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase border ${badgeColor}`}>
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase border ${statusClass}`}>
                           {step.status}
                         </span>
-                        <span className="text-[11px] font-mono text-slate-400">{step.latency_ms}ms</span>
+                        <span className="text-[11px] font-mono text-mutedInk tabular-nums">{step.latency_ms} ms</span>
                       </div>
                     </button>
 
                     {isOpen && (
-                      <div className="px-4 pb-4 pt-1 border-t border-slate-800/80 space-y-2">
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400">
-                          <span className="inline-flex items-center gap-1 text-sky-300">
-                            <Activity className="w-3 h-3" /> {step.llm_role}
-                          </span>
-                          <span>·</span>
-                          <span className="inline-flex items-center gap-1 text-teal-300">
-                            <Database className="w-3 h-3" /> Deterministic Boundary Enforced
-                          </span>
+                      <div className="px-3.5 pb-3.5 pt-2 border-t border-hairline bg-white space-y-2">
+                        <div className="text-[11px] font-mono text-mutedInk">
+                          Engine: <span className="text-ink">{step.llm_role}</span>
                         </div>
-                        <pre className="p-3 rounded-lg bg-obsidian border border-slate-800 text-[11px] font-mono text-slate-300 overflow-x-auto max-h-60">
+                        <pre className="p-3 rounded-md bg-[#F6F5F1] border border-hairline text-[11px] font-mono text-ink overflow-x-auto max-h-60">
                           {JSON.stringify(step.payload, null, 2)}
                         </pre>
                       </div>
@@ -468,19 +448,16 @@ export default function SplitScreenSimulator({
                 );
               })}
 
-              {/* Headline Summary */}
-              <div className="p-3.5 rounded-xl bg-teal-500/10 border border-teal-500/25 flex items-start gap-2.5">
-                <FileCode2 className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
-                <div className="text-xs text-slate-200 leading-relaxed">
-                  <span className="font-semibold text-teal-300">Outcome: </span>
-                  {result.outcome_headline}
-                </div>
+              <div className="p-3.5 rounded-lg bg-[#FAF9F6] border border-hairline text-xs text-ink">
+                <span className="font-semibold">Summary: </span>
+                {result.outcome_headline}
               </div>
+
               {result.agent_3_cpt_audit.requires_hitl_signoff && (
-                <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center gap-2 text-xs text-amber-200">
-                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+                <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 flex items-center gap-2 text-xs text-amber-900">
+                  <AlertCircle className="w-4 h-4 text-amber-700 shrink-0" />
                   <span>
-                    HITL Guardrail Active: Missing documentation caught prior to clearinghouse submission. Claim held safely until clinician sign-off.
+                    Pre-bill hold triggered: missing documentation requires clinician/billing sign-off before claim release.
                   </span>
                 </div>
               )}
