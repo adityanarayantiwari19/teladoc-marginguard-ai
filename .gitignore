@@ -19,6 +19,7 @@ frontend/out/
 frontend/next-env.d.ts
 *.tsbuildinfo
 npm-debug.log*
+.netlify/
 
 # OS
 .DS_Store
