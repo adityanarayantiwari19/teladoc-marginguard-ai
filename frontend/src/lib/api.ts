@@ -6,23 +6,38 @@ import type {
   DashboardResponse,
   WorkflowRunResponse,
 } from "@/types/workflow";
+import { localSim } from "@/lib/localSimEngine";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const EXPLICIT_API = process.env.NEXT_PUBLIC_API_URL || "";
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers || {}),
-    },
-    cache: "no-store",
-  });
-  if (!res.ok) {
-    const detail = await res.text();
-    throw new Error(`API ${res.status}: ${detail}`);
+function shouldTryRemoteBackend(): boolean {
+  if (EXPLICIT_API) return true;
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    return host === "localhost" || host === "127.0.0.1";
   }
-  return res.json() as Promise<T>;
+  return false;
+}
+
+async function requestWithFallback<T>(path: string, fallback: () => T, init?: RequestInit): Promise<T> {
+  if (!shouldTryRemoteBackend()) {
+    return fallback();
+  }
+  const base = EXPLICIT_API || "http://127.0.0.1:8000";
+  try {
+    const res = await fetch(`${base}${path}`, {
+      ...init,
+      headers: {
+        "Content-Type": "application/json",
+        ...(init?.headers || {}),
+      },
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`API ${res.status}`);
+    return (await res.json()) as T;
+  } catch {
+    return fallback();
+  }
 }
 
 export async function fetchPresets(): Promise<{
@@ -37,18 +52,22 @@ export async function fetchPresets(): Promise<{
     denial_rate: number;
   }>;
 }> {
-  return request("/api/presets");
+  return requestWithFallback("/api/presets", () => localSim.getPresets());
 }
 
 export async function fetchDashboard(): Promise<DashboardResponse> {
-  return request("/api/dashboard");
+  return requestWithFallback("/api/dashboard", () => localSim.getDashboard());
 }
 
 export async function runAgenticWorkflow(payload: CardExtractionInput): Promise<WorkflowRunResponse> {
-  return request("/api/workflow/run", {
-    method: "POST",
-    body: JSON.stringify(payload),
-  });
+  return requestWithFallback(
+    "/api/workflow/run",
+    () => localSim.runWorkflow(payload),
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }
+  );
 }
 
 export async function simulatePrebillAudit(payload: {
@@ -61,10 +80,14 @@ export async function simulatePrebillAudit(payload: {
   has_risk_assessment: boolean;
   has_diagnosis_pointer: boolean;
 }): Promise<CPTAuditResult> {
-  return request("/api/audit/simulate", {
-    method: "POST",
-    body: JSON.stringify(payload),
-  });
+  return requestWithFallback(
+    "/api/audit/simulate",
+    () => localSim.simulateAudit(payload),
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }
+  );
 }
 
 export async function triggerCapacityShock(payload: {
@@ -73,12 +96,16 @@ export async function triggerCapacityShock(payload: {
   payer_id?: string;
   denial_rate?: number;
 }): Promise<CACOptimizationResult> {
-  return request("/api/campaigns/capacity-shock", {
-    method: "POST",
-    body: JSON.stringify(payload),
-  });
+  return requestWithFallback(
+    "/api/campaigns/capacity-shock",
+    () => localSim.shockCapacity(payload),
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }
+  );
 }
 
 export async function resetSimulation(): Promise<{ status: string }> {
-  return request("/api/reset", { method: "POST" });
+  return requestWithFallback("/api/reset", () => localSim.reset(), { method: "POST" });
 }
